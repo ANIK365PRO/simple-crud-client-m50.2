@@ -32,7 +32,7 @@ const UserTable = ({users, deleteUserActions}) => {
                                 <Table.Cell>
                                     <Link href={`/users/${user._id}`}> <Button variant="outline" size='sm'>Details</Button></Link>
 
-                                    <Link href={`/users/${user._id}`}> <Button variant="outline" size='sm'>Edit</Button></Link>
+                                    <Link href={`/users/${user._id}/edit`}> <Button variant="outline" size='sm'>Edit</Button></Link>
 
 
                                 {/* add alertDialog for delete button  */}

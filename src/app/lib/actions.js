@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache"
+import { redirect } from "next/navigation"
 
 
 // for create user 
@@ -25,6 +26,31 @@ export const createUserPost = async (formData) => {
     }
 
     return data
+}
+
+
+// for update user
+export const updateUser = async (user_id, formData) =>{
+    'use server'
+
+    const updatedUserInfo = Object.fromEntries(formData.entries())
+
+    const res = await fetch(`http://localhost:5000/users/${user_id}`, {
+        method: 'PATCH',
+        headers: {
+            'content-type' : 'application/json'
+        },
+        body: JSON.stringify(updatedUserInfo)
+    })
+    const data = await res.json()
+
+     console.log('user data update , ', data)
+
+     if(data.modifiedCount > 0){
+        revalidatePath('/users')
+        redirect('/users')
+     }
+
 }
 
 

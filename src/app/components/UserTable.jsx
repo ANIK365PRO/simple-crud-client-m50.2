@@ -35,8 +35,8 @@ const UserTable = ({users, deleteUserActions}) => {
                                     <Link href={`/users/${user._id}`}> <Button variant="outline" size='sm'>Edit</Button></Link>
 
 
-
-                                        <AlertDialog>
+                                {/* add alertDialog for delete button  */}
+                                    <AlertDialog>
                                             <Button variant="danger">Delete</Button>
                                             <AlertDialog.Backdrop>
                                                 <AlertDialog.Container>
